@@ -1,0 +1,520 @@
+/* ========================================
+   Google Search Homepage Clone - Styles
+   ======================================== */
+
+/* CSS Custom Properties (Variables) */
+:root {
+    /* Google Brand Colors */
+    --google-blue: #4285f4;
+    --google-red: #ea4335;
+    --google-yellow: #fbbc05;
+    --google-green: #34a853;
+    
+    /* UI Colors */
+    --header-bg: #ffffff;
+    --footer-bg: #f2f2f2;
+    --footer-border: #e4e4e4;
+    --link-text: #70757a;
+    --link-text-dark: #202124;
+    --button-bg: #f8f9fa;
+    --button-bg-hover: #f8f9fa;
+    --button-border: #f8f9fa;
+    --button-border-hover: #dadce0;
+    --search-border: #dfe1e5;
+    --search-border-hover: #dadce0;
+    --search-shadow: rgba(0, 0, 0, 0.1);
+    --search-shadow-hover: rgba(0, 0, 0, 0.2);
+    
+    /* Typography */
+    --font-family: arial, sans-serif;
+    --font-size-small: 13px;
+    --font-size-medium: 14px;
+    --font-size-large: 16px;
+    
+    /* Spacing */
+    --header-height: 60px;
+    --footer-height: auto;
+    
+    /* Transitions */
+    --transition-fast: 0.2s ease;
+    --transition-medium: 0.3s ease;
+}
+
+/* ========================================
+   Reset & Base Styles
+   ======================================== */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+    font-family: var(--font-family);
+    font-size: var(--font-size-medium);
+    line-height: 1.5;
+    color: var(--link-text-dark);
+    background-color: var(--header-bg);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button {
+    font-family: inherit;
+    font-size: inherit;
+    border: none;
+    background: none;
+    cursor: pointer;
+}
+
+input {
+    font-family: inherit;
+    font-size: inherit;
+    border: none;
+    outline: none;
+}
+
+/* ========================================
+   Header Styles
+   ======================================== */
+.header {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    padding: 0 12px;
+    height: var(--header-height);
+    background-color: var(--header-bg);
+}
+
+.nav-container {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.nav-link {
+    display: inline-block;
+    padding: 8px;
+    color: var(--link-text-dark);
+    font-size: var(--font-size-small);
+    opacity: 0.85;
+    transition: opacity var(--transition-fast);
+}
+
+.nav-link:hover {
+    opacity: 1;
+    text-decoration: underline;
+}
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Grid Menu Button */
+.grid-menu-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    transition: background-color var(--transition-fast);
+}
+
+.grid-menu-btn:hover {
+    background-color: rgba(60, 64, 67, 0.08);
+}
+
+.grid-icon {
+    display: grid;
+    grid-template-columns: repeat(3, 8px);
+    grid-template-rows: repeat(3, 8px);
+    gap: 4px;
+}
+
+.grid-dot {
+    width: 8px;
+    height: 8px;
+    background-color: #5f6368;
+    border-radius: 50%;
+}
+
+/* Sign In Button */
+.sign-in-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 9px 23px;
+    background-color: var(--google-blue);
+    color: #ffffff;
+    font-size: var(--font-size-medium);
+    font-weight: 500;
+    border-radius: 4px;
+    transition: background-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.sign-in-btn:hover {
+    background-color: #1a73e8;
+    box-shadow: 0 1px 2px 0 rgba(66, 133, 244, 0.3), 
+                0 1px 3px 1px rgba(66, 133, 244, 0.15);
+}
+
+/* ========================================
+   Main Content Styles
+   ======================================== */
+.main-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding-top: 20px;
+}
+
+/* Google Logo - SVG */
+.logo-container {
+    margin-bottom: 20px;
+    padding-top: 109px;
+}
+
+.google-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.google-logo svg {
+    max-width: 272px;
+    height: auto;
+}
+
+/* ========================================
+   Search Form Styles
+   ======================================== */
+.search-form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 584px;
+    padding: 0 20px;
+}
+
+.search-container {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    max-width: 584px;
+    height: 44px;
+    padding: 0 14px;
+    background-color: #ffffff;
+    border: 1px solid var(--search-border);
+    border-radius: 24px;
+    transition: box-shadow var(--transition-fast), 
+                border-color var(--transition-fast);
+}
+
+.search-container:hover {
+    box-shadow: 0 1px 6px var(--search-shadow-hover);
+    border-color: rgba(223, 225, 229, 0);
+}
+
+.search-container:focus-within {
+    box-shadow: 0 1px 6px var(--search-shadow-hover);
+    border-color: rgba(223, 225, 229, 0);
+}
+
+/* Search Icon */
+.search-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 8px;
+    flex-shrink: 0;
+}
+
+.search-icon svg {
+    width: 20px;
+    height: 20px;
+}
+
+/* Search Input */
+.search-input {
+    flex: 1;
+    height: 100%;
+    font-size: var(--font-size-large);
+    color: var(--link-text-dark);
+    background: transparent;
+}
+
+.search-input::placeholder {
+    color: transparent;
+}
+
+/* Voice Search Button */
+.voice-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    margin-left: 8px;
+    flex-shrink: 0;
+    cursor: pointer;
+    transition: opacity var(--transition-fast);
+}
+
+.voice-btn:hover {
+    opacity: 0.8;
+}
+
+.voice-btn svg {
+    width: 24px;
+    height: 24px;
+}
+
+/* ========================================
+   Action Buttons Styles
+   ======================================== */
+.action-buttons {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 30px;
+}
+
+.action-btn {
+    padding: 10px 16px;
+    background-color: var(--button-bg);
+    color: var(--link-text-dark);
+    font-size: var(--font-size-medium);
+    border: 1px solid var(--button-border);
+    border-radius: 4px;
+    transition: border-color var(--transition-fast), 
+                box-shadow var(--transition-fast);
+}
+
+.action-btn:hover {
+    border-color: var(--button-border-hover);
+    box-shadow: 0 1px 1px rgba(0, 0, 0, 0.1);
+}
+
+.action-btn:focus {
+    border-color: var(--button-border-hover);
+    outline: none;
+}
+
+/* ========================================
+   Footer Styles
+   ======================================== */
+.footer {
+    background-color: var(--footer-bg);
+    border-top: 1px solid var(--footer-border);
+    margin-top: auto;
+}
+
+.footer-location {
+    padding: 15px 30px;
+    border-bottom: 1px solid var(--footer-border);
+    color: var(--link-text);
+    font-size: var(--font-size-small);
+}
+
+.footer-links {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 30px;
+    flex-wrap: wrap;
+}
+
+.footer-links-left,
+.footer-links-right {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.footer-link {
+    color: var(--link-text);
+    font-size: var(--font-size-small);
+    transition: color var(--transition-fast);
+}
+
+.footer-link:hover {
+    color: var(--link-text-dark);
+    text-decoration: underline;
+}
+
+/* ========================================
+   Responsive Design
+   ======================================== */
+
+/* Tablet */
+@media (max-width: 768px) {
+    .google-logo svg {
+        max-width: 200px;
+    }
+    
+    .logo-container {
+        padding-top: 80px;
+    }
+    
+    .search-container {
+        max-width: 100%;
+    }
+    
+    .action-buttons {
+        flex-direction: column;
+        gap: 16px;
+    }
+    
+    .footer-links {
+        flex-direction: column;
+        gap: 16px;
+    }
+    
+    .footer-links-left,
+    .footer-links-right {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 16px;
+    }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+    .header {
+        padding: 0 8px;
+    }
+
+    .nav-links {
+        gap: 8px;
+    }
+
+    .nav-link {
+        padding: 4px;
+        font-size: 12px;
+    }
+
+    .google-logo svg {
+        max-width: 160px;
+    }
+
+    .logo-container {
+        padding-top: 60px;
+    }
+    
+    .search-form {
+        padding: 0 12px;
+    }
+    
+    .search-container {
+        height: 40px;
+    }
+    
+    .action-btn {
+        padding: 8px 12px;
+        font-size: var(--font-size-small);
+    }
+    
+    .footer-location,
+    .footer-links {
+        padding: 12px 16px;
+    }
+    
+    .footer-links-left,
+    .footer-links-right {
+        gap: 12px;
+    }
+    
+    .footer-link {
+        font-size: 12px;
+    }
+}
+
+/* Extra Small Screens */
+@media (max-width: 320px) {
+    .google-logo svg {
+        max-width: 120px;
+    }
+
+    .nav-link {
+        font-size: 11px;
+    }
+
+    .sign-in-btn {
+        padding: 6px 16px;
+        font-size: var(--font-size-small);
+    }
+}
+
+/* ========================================
+   Accessibility & Focus States
+   ======================================== */
+.nav-link:focus,
+.footer-link:focus {
+    outline: 2px solid var(--google-blue);
+    outline-offset: 2px;
+}
+
+.grid-menu-btn:focus {
+    outline: 2px solid var(--google-blue);
+    outline-offset: 2px;
+}
+
+.sign-in-btn:focus {
+    outline: none;
+    box-shadow: 0 0 0 2px #ffffff, 
+                0 0 0 4px var(--google-blue);
+}
+
+.search-input:focus {
+    outline: none;
+}
+
+.voice-btn:focus {
+    outline: 2px solid var(--google-blue);
+    outline-offset: 2px;
+    border-radius: 50%;
+}
+
+/* ========================================
+   Print Styles
+   ======================================== */
+@media print {
+    .header,
+    .action-buttons,
+    .voice-btn {
+        display: none;
+    }
+    
+    .main-content {
+        padding-top: 0;
+    }
+    
+    .logo-container {
+        padding-top: 20px;
+    }
+}
